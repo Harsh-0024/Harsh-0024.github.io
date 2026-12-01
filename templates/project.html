@@ -6,17 +6,17 @@
 /* Title */
 .back-link{align-self:flex-start;font-family:var(--mono);font-size:12.5px;color:var(--muted);text-decoration:none;margin-bottom:6px}
 .back-link:hover{color:var(--ink)}
-.p-head{padding-block:56px 48px;display:flex;flex-direction:column;gap:16px}
+.p-head{padding-block:40px 32px;display:flex;flex-direction:column;gap:14px}
 .p-head .lede{font-size:clamp(17px,1.8vw,19px);line-height:1.55;color:var(--ink-2);max-width:46ch}
 
 /* Write-up and sidebar */
-.p-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:64px;padding-block:52px 64px}
-.p-main{display:flex;flex-direction:column;gap:36px;min-width:0}
+.p-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:56px;padding-block:40px 48px}
+.p-main{display:flex;flex-direction:column;gap:28px;min-width:0}
 .p-shot{margin:0;background:var(--paper-2)}
 .p-shot img{display:block;width:100%;height:auto}
 @media (max-width:560px){.p-shot{max-width:300px;margin-inline:auto;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}.p-shot img{max-height:62vh;object-fit:cover;object-position:top center}}
 .summary{font-size:17px;line-height:1.65;color:var(--ink-2);max-width:56ch}
-.p-side{display:flex;flex-direction:column;gap:28px;font-size:15px}
+.p-side{display:flex;flex-direction:column;gap:24px;font-size:15px}
 .meta{display:flex;flex-direction:column;gap:10px}
 .meta p:not(.label),.meta div{color:var(--ink)}
 .meta small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
@@ -39,8 +39,8 @@
 @media (max-width:420px){.p-side{grid-template-columns:1fr}}
 /* On phones the app itself comes first, then its facts, then the story */
 @media (max-width:560px){
-  .p-head{padding-block:28px 36px}
-  .p-body{padding-block:36px 48px;gap:36px}
+  .p-head{padding-block:24px 24px}
+  .p-body{padding-block:28px 36px;gap:28px}
   .p-main{display:contents}
   .p-shot{order:-2}
   .p-side{order:-1}
@@ -48,7 +48,7 @@
 
 /* README */
 .readme{position:relative;font-size:16.5px;line-height:1.7;color:var(--ink-2);overflow-wrap:anywhere}
-.readme.collapsed{max-height:560px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+.readme.collapsed{max-height:360px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
 .readme > :first-child{margin-top:0}
 .readme h1,.readme h2,.readme h3,.readme h4{font-family:var(--serif);color:var(--ink);font-weight:500;line-height:1.25;margin:1.5em 0 .5em}
 .readme h1{font-size:28px} .readme h2{font-size:24px} .readme h3{font-size:20px} .readme h4{font-size:17px}
@@ -70,8 +70,8 @@
 .more-btn:hover,.btn.outline:hover{background:var(--ink);color:var(--paper);opacity:1}
 
 /* Sections below */
-.blk{padding-block:72px;display:flex;flex-direction:column;gap:28px}
-@media (max-width:700px){.blk{padding-block:56px}}
+.blk{padding-block:48px;display:flex;flex-direction:column;gap:22px}
+@media (max-width:700px){.blk{padding-block:36px;gap:18px}}
 .sh{display:flex;flex-direction:column;gap:12px}
 .sh p:not(.label){color:var(--muted);font-size:15px}
 
@@ -127,7 +127,7 @@ details.more > summary .c{font-weight:400;color:var(--muted);margin-left:6px}
 
 /* Branches */
 .blist{display:flex;flex-direction:column}
-.brow{display:flex;align-items:center;gap:12px;padding:15px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;width:100%;cursor:pointer}
+.brow{display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;width:100%;cursor:pointer}
 .blist > .brow:first-child{border-top:0}
 .brow:hover .bn{color:var(--accent)}
 .brow .dot{width:9px;height:9px;border-radius:50%;flex:none;transition:box-shadow .2s}
@@ -136,9 +136,9 @@ details.more > summary .c{font-weight:400;color:var(--muted);margin-left:6px}
 .brow .bs b{font-weight:600;color:var(--accent)}
 .brow[aria-pressed="true"] .bn{color:var(--accent);font-weight:500}
 .brow[aria-pressed="true"] .dot{box-shadow:0 0 0 4px var(--accent-soft)}
-.blist.merged .brow{padding:12px 0}
+.blist.merged .brow{padding:10px 0}
 .blist.merged .brow .bn{font-size:13px;color:var(--ink-2)}
-#b-open{border-top:1px solid var(--line)}
+#b-top{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 
 /* Commits: toolbar and filters */
 .toolbar{display:flex;flex-direction:column;gap:12px}
@@ -156,11 +156,25 @@ details.more > summary .c{font-weight:400;color:var(--muted);margin-left:6px}
 .btn.icon:hover{border-color:var(--ink);opacity:1}
 
 /* Commits: graph */
-.graph{position:relative;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;transition:height .35s ease}
-.graph .gin{position:relative;min-width:calc(var(--gw) + 680px)}
-@media (max-width:600px){.graph .gin{min-width:calc(var(--gw) + 280px)}}
-.graph.collapsed{-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
-.graph svg.lanes{position:absolute;left:0;top:0;pointer-events:none;z-index:1}
+.graph{position:relative}
+.gin{position:relative}
+.gin .crow,.gin .mrow{padding-left:var(--pad)}
+.gin .crow{max-width:calc(var(--pad) + 780px);min-width:calc(var(--pad) + 520px)}
+@media (max-width:600px){.gin .crow{min-width:calc(var(--pad) + 250px)}}
+/* The page shows a small window on the graph; the full one opens on its own screen */
+.gbox{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 112px;height:430px;border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;background:var(--paper);transition:border-color .2s}
+.gbox:hover{border-color:var(--ink-2)}
+.gprev{overflow:hidden;padding-top:2px;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent);mask-image:linear-gradient(to bottom,#000 62%,transparent)}
+.gprev .crow{min-width:0}
+.gprev .crow{cursor:inherit}
+.gmini{position:relative;border-left:1px solid var(--line);background:var(--paper-2);display:flex;flex-direction:column}
+.gmini canvas{flex:1;width:100%;min-height:0;display:block}
+.gmini span{font-size:11px;color:var(--muted);text-align:center;padding:6px 4px 8px;line-height:1.3}
+.gbox .open{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;box-shadow:var(--shadow)}
+.gbox:hover .open{opacity:.9}
+@media (max-width:600px){.gbox{grid-template-columns:minmax(0,1fr) 64px;height:400px}}
+.ghint{font-size:13.5px;color:var(--muted)}
+svg.lanes{position:absolute;left:0;top:0;pointer-events:none;z-index:1}
 .lanes path{fill:none;stroke-width:2;stroke-linecap:round;transition:opacity .2s}
 .lanes .node{transition:opacity .2s}
 .graph.filtering .lanes path{opacity:.25}
@@ -195,6 +209,47 @@ details.more > summary .c{font-weight:400;color:var(--muted);margin-left:6px}
 .rrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:14px;min-height:50px;padding:14px 8px;line-height:1.45;margin:0 -8px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;font-size:15px}
 .rrow .t mark{background:var(--accent-soft);color:var(--accent);padding:0 1px}
 .empty{padding:28px 0;color:var(--muted);font-size:15px}
+
+/* Full-screen explorers (graph and branches) */
+.panel{position:fixed;inset:0;z-index:18;background:var(--paper);display:flex;flex-direction:column;opacity:0;transform:translateY(12px);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.panel.open{opacity:1;transform:none}
+.panel-top{flex:none;border-bottom:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top,0px)) 24px 12px;display:flex;flex-direction:column;gap:10px}
+.panel-bar{display:flex;align-items:center;gap:20px}
+.panel-bar .pt{display:flex;flex-direction:column;gap:2px;min-width:0;margin-right:auto}
+.panel-bar h2{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel-bar .search{width:min(360px,40vw);height:40px}
+.panel-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.gx-in{padding:4px 24px 48px;max-width:var(--maxw,none)}
+.gx-in .results{max-width:760px}
+.bx-in{max-width:760px;margin:0 auto;padding:8px 24px 48px}
+.grp{display:flex;justify-content:space-between;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding:22px 0 8px;border-bottom:1px solid var(--line)}
+.grp span{color:var(--muted);letter-spacing:0;font-weight:400}
+.bx-in .blist > .brow:first-child{border-top:0}
+@media (max-width:600px){
+  .panel-top{padding-inline:16px}
+  .panel-bar{flex-wrap:wrap;gap:8px 12px}
+  .panel-bar .search{order:3;width:100%}
+  .panel-bar h2{font-size:19px}
+  .gx-in{padding-inline:16px}
+  .bx-in{padding-inline:16px}
+}
+
+/* "On this page" guide: a rail on the left of wide screens, a sticky bar elsewhere */
+.guide{position:sticky;top:var(--headh,0px);z-index:14;background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.guide-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+.guide-in::-webkit-scrollbar{display:none}
+.guide a{flex:none;text-decoration:none;font-size:14px;color:var(--muted);padding:6px 12px;border-radius:999px;transition:color .15s,background .15s}
+.guide a:hover{color:var(--ink)}
+.guide a[aria-current="true"]{color:var(--ink);background:var(--hover);font-weight:500}
+main [id]{scroll-margin-top:calc(var(--headh,0px) + 64px)}
+@media (max-width:1239px){.g-rule{display:none}}
+@media (min-width:1240px){
+  .guide{position:fixed;top:50%;left:max(16px,calc(50% - 500px - 168px));transform:translateY(-50%);background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;width:140px}
+  .guide-in{flex-direction:column;gap:2px;padding:0;max-width:none;margin:0;border-left:1px solid var(--line)}
+  .guide a{border-radius:0;padding:7px 0 7px 16px;margin-left:-1px;border-left:2px solid transparent}
+  .guide a[aria-current="true"]{background:none;border-left-color:var(--accent)}
+  main [id]{scroll-margin-top:24px}
+}
 
 /* Commit card */
 .scrim{position:fixed;inset:0;background:var(--scrim);z-index:20;opacity:0;transition:opacity .22s}
@@ -237,9 +292,12 @@ __HEADER__
     <h1 class="display" id="title"></h1>
     <p class="lede" id="lede"></p>
   </section>
-  <div class="page"><hr class="rule"></div>
+  <nav class="guide" id="guide" aria-label="On this page"><div class="guide-in page">
+    <a href="#overview">Overview</a><a href="#activity">Activity</a><a href="#branches">Branches</a><a href="#commits">Commits</a>
+  </div></nav>
+  <div class="page g-rule"><hr class="rule"></div>
 
-  <div class="p-body page">
+  <div class="p-body page" id="overview">
     <div class="p-main">
       <figure class="p-shot" id="shot" hidden></figure>
       <section aria-label="About this project" id="about" hidden>
@@ -262,7 +320,7 @@ __HEADER__
 
   <div class="page"><hr class="rule"></div>
 
-  <section class="blk page reveal" aria-labelledby="act-h">
+  <section class="blk page reveal" aria-labelledby="act-h" id="activity">
     <div class="sh"><p class="label">Activity</p><h2 class="h2" id="act-h">How it was built, <strong>day by day</strong></h2><p id="act-sub"></p></div>
     <div class="heat">
       <div class="heat-months" id="heat-months"></div>
@@ -282,36 +340,61 @@ __HEADER__
 
   <div class="page"><hr class="rule"></div>
 
-  <section class="blk page reveal" aria-labelledby="br-h">
+  <section class="blk page reveal" aria-labelledby="br-h" id="branches">
     <div class="sh"><p class="label">Branches</p><h2 class="h2" id="br-h">Where the work <strong>happens</strong></h2><p id="br-sub"></p></div>
-    <div>
-      <div class="blist" id="b-open"></div>
-      <details class="more" id="b-more">
-        <summary><span>Merged into <span id="b-default">main</span><span class="c" id="b-count"></span></span></summary>
-        <div class="blist merged" id="b-merged"></div>
-      </details>
-    </div>
+    <div class="blist" id="b-top"></div>
+    <button class="btn more-btn" id="b-all" type="button"></button>
   </section>
 
   <div class="page"><hr class="rule"></div>
 
-  <section class="blk page reveal" aria-labelledby="gr-h" id="graph-sec">
+  <section class="blk page reveal" aria-labelledby="gr-h" id="commits">
     <div class="sh"><p class="label">Commits</p><h2 class="h2" id="gr-h">Every change, <strong>newest first</strong></h2><p id="gr-sub"></p></div>
-    <div class="toolbar">
+    <div class="gbox" id="gbox">
+      <div class="gprev" id="gprev" inert></div>
+      <div class="gmini" id="gmini" aria-hidden="true"></div>
+      <button class="btn open" id="g-open" type="button"></button>
+    </div>
+  </section>
+</main>
+__FOOTER__
+
+<div class="panel" id="gx" role="dialog" aria-modal="true" aria-labelledby="gx-h" hidden>
+  <div class="panel-top">
+    <div class="panel-bar">
+      <div class="pt"><p class="label">Commits</p><h2 id="gx-h"></h2></div>
       <label class="search" for="q">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <input id="q" type="search" placeholder="Search commits" autocomplete="off" enterkeyhint="search">
         <button class="x" id="qx" type="button" aria-label="Clear search" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       </label>
-      <div class="chips" id="chips" hidden></div>
+      <button class="sh-close" type="button" data-close aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
     </div>
+    <div class="chips" id="chips" hidden></div>
+  </div>
+  <div class="panel-body" id="gx-body"><div class="gx-in" id="gx-in">
     <div class="results" id="results" hidden></div>
-    <div class="graph collapsed" id="graph"></div>
-    <button class="btn more-btn" id="expand" type="button"></button>
-  </section>
-</main>
-__FOOTER__
-
+    <div class="graph" id="graph"></div>
+  </div></div>
+</div>
+<div class="panel" id="bx" role="dialog" aria-modal="true" aria-labelledby="bx-h" hidden>
+  <div class="panel-top">
+    <div class="panel-bar">
+      <div class="pt"><p class="label">Branches</p><h2 id="bx-h"></h2></div>
+      <label class="search" for="bq">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="bq" type="search" placeholder="Find a branch" autocomplete="off" enterkeyhint="search">
+      </label>
+      <button class="sh-close" type="button" data-close aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+  <div class="panel-body"><div class="bx-in">
+    <div class="blist" id="b-main"></div>
+    <p class="grp" id="g-open-h"></p><div class="blist" id="b-open"></div>
+    <p class="grp" id="g-merged-h"></p><div class="blist merged" id="b-merged"></div>
+    <p class="empty" id="b-none" hidden>No branch by that name.</p>
+  </div></div>
+</div>
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-msg" hidden>
   <div class="sh-top"><span class="sh-when" id="sh-when"></span>
@@ -408,7 +491,7 @@ if(P.shot){ $('shot').hidden = false; $('shot').innerHTML = `<picture><source me
 const readme = $('readme');
 if(readme.textContent.trim()){
   $('about').hidden = false;
-  requestAnimationFrame(()=>{ if(readme.scrollHeight > 640){ readme.classList.add('collapsed'); $('readme-more').hidden = false; } });
+  requestAnimationFrame(()=>{ if(readme.scrollHeight > 460){ readme.classList.add('collapsed'); $('readme-more').hidden = false; } });
   $('readme-more').addEventListener('click', ()=>{
     const open = readme.classList.toggle('collapsed');
     $('readme-more').textContent = open ? 'Read more' : 'Show less';
@@ -419,7 +502,6 @@ if(readme.textContent.trim()){
   $('summary').hidden = false;
   $('summary').textContent = `${P.name} was built ${recent ? 'from '+monthYear(first)+' and is still in progress' : 'between '+monthYear(first)+' and '+monthYear(last)}, in ${plural(C.length,'commit')}${lang ? ', mostly in '+lang : ''}. Every one of them is below.`;
 }
-$('b-default').textContent = MAIN;
 
 /* ---------- Tooltip and toast ---------- */
 const tip = $('tip');
@@ -546,74 +628,135 @@ C.forEach(c=>{
 });
 const ROW=36, MON=48, LW=16, GX=10;
 const X = k => GX + k*LW;
-const maxLanes = Math.max(...rows.map(r=>Math.max(r.after.length, r.before.length, r.col+1)));
-const GW = GX*2 + (maxLanes-1)*LW + 6;
+// Width of the lanes needed to draw the first n commits
+const lanesW = n => { let m=1; for(let i=0;i<n;i++){ const r=rows[i]; m=Math.max(m, r.after.length, r.before.length, r.col+1); } return GX*2 + (m-1)*LW + 6; };
+const GW = lanesW(C.length);
 const colOf = new Map(C.map((c,i)=>[c.h, rows[i].col]));
 const monthCount = {}; C.forEach(c=>{ const m=c.d.slice(0,7); monthCount[m]=(monthCount[m]||0)+1; });
 const refHtml = c => [...c.r].sort((a,b)=>(b===head)-(a===head)).map(n=>`<span class="ref${n===head?' head':''}">${esc(n)}</span>`).join('');
 const diffHtml = c => c.p.length>1 ? '<span style="color:var(--muted)">merge</span>' : `<span class="a">+${fmt(c.ad)}</span> <span class="d">−${fmt(c.de)}</span>`;
 
-let html='', y=0, pm=null;
-C.forEach((c,i)=>{
-  const m=c.d.slice(0,7), ds=c.d.slice(0,10);
-  if(m!==pm){ html += `<div class="mrow" style="padding-left:${GW}px"><b>${MONTHS_L[+m.slice(5,7)-1]} ${m.slice(0,4)}</b><span>${monthCount[m]}</span></div>`; y+=MON; pm=m; }
-  rows[i].y = y + ROW/2; y += ROW; rows[i].bottom = y;
-  const same = i && C[i-1].d.slice(0,10)===ds;
-  html += `<div class="crow${c.p.length>1?' merge':''}" role="button" tabindex="0" data-i="${i}" style="padding-left:${GW}px">
+// Vertical positions are the same in the small window and the full graph
+let y=0, pm=null; const monthAt = new Map();
+C.forEach((c,i)=>{ const m=c.d.slice(0,7); if(m!==pm){ monthAt.set(i,y); y+=MON; pm=m; } rows[i].y = y + ROW/2; y += ROW; rows[i].bottom = y; });
+const totalH = y;
+// Each row's text starts right after the lanes in use around it (a few rows either way),
+// so quiet stretches read at once and busy ones make room for their branches.
+const need = rows.map(r=>Math.max(1, r.after.length, r.before.length, r.col+1));
+const padOf = need.map((_,i)=>{ let m=1; for(let j=Math.max(0,i-6); j<=Math.min(C.length-1,i+6); j++) m=Math.max(m,need[j]); return GX*2 + (m-1)*LW + 6; });
+
+// Draw the first n commits (all of them for the full graph) with lanes gw wide
+function drawGraph(n, gw, full){
+  let html='';
+  for(let i=0;i<n;i++){
+    const c=C[i], ds=c.d.slice(0,10), m=c.d.slice(0,7);
+    const pad = Math.min(gw, padOf[i]);
+    if(monthAt.has(i)) html += `<div class="mrow" style="--pad:${pad}px"><b>${MONTHS_L[+m.slice(5,7)-1]} ${m.slice(0,4)}</b><span>${monthCount[m]}</span></div>`;
+    const same = i && C[i-1].d.slice(0,10)===ds;
+    html += `<div class="crow${c.p.length>1?' merge':''}"${full?` role="button" tabindex="0"`:''} data-i="${i}" style="--pad:${pad}px">
     <span class="h mono">${c.h}</span>
     <span class="msg"><span class="t">${esc(c.s)}</span>${refHtml(c)}</span>
     <span class="when${same?' same':''}">${relDay(ds)}<span class="tm">${c.d.slice(11,16)}</span></span>
     <span class="diff">${diffHtml(c)}</span>
   </div>`;
-});
-const totalH = y;
-const segs = Array.from({length:5},()=>[]);
-function seg(k,x1,y1,x2,y2){ segs[k%5].push(x1===x2?`M${x1},${y1}V${y2}`:`M${x1},${y1}C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}`); }
-for(let i=0;i<C.length-1;i++){
-  const r=rows[i], nx=rows[i+1], c=C[i], nh=C[i+1].h;
-  r.after.forEach((hsh,k)=>{
-    if(hsh==null || (k===0 && r.idle0)) return;
-    const endX = hsh===nh ? X(nx.col) : X(k);
-    if(r.before[k]!=null && r.before[k]!==c.h && k!==r.col) seg(k, X(k), r.y, endX, nx.y);
-    if(r.fed.includes(k)) seg(k, X(r.col), r.y, endX, nx.y);
-  });
+  }
+  const segs = Array.from({length:5},()=>[]);
+  const seg = (k,x1,y1,x2,y2) => segs[k%5].push(x1===x2?`M${x1},${y1}V${y2}`:`M${x1},${y1}C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}`);
+  for(let i=0;i<Math.min(n, C.length-1);i++){
+    const r=rows[i], nx=rows[i+1], c=C[i], nh=C[i+1].h;
+    r.after.forEach((hsh,k)=>{
+      if(hsh==null || (k===0 && r.idle0)) return;
+      const endX = hsh===nh ? X(nx.col) : X(k);
+      if(r.before[k]!=null && r.before[k]!==c.h && k!==r.col) seg(k, X(k), r.y, endX, nx.y);
+      if(r.fed.includes(k)) seg(k, X(r.col), r.y, endX, nx.y);
+    });
+  }
+  const h = n<C.length ? rows[n].bottom : totalH;
+  let svg = `<svg class="lanes" width="${gw}" height="${h}" viewBox="0 0 ${gw} ${h}" aria-hidden="true"><g>`;
+  segs.forEach((arr,k)=>{ if(arr.length) svg += `<path stroke="${laneVar(k)}" d="${arr.join('')}"/>`; });
+  svg += '</g>';
+  for(let i=0;i<n;i++){
+    const c=C[i], r=rows[i], x=X(r.col), col=laneVar(r.col);
+    let nd = c.r.includes(head) ? `<circle cx="${x}" cy="${r.y}" r="8.5" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>` : '';
+    nd += c.p.length>1
+      ? `<circle cx="${x}" cy="${r.y}" r="4.5" fill="var(--paper)" stroke="${col}" stroke-width="2.2"/>`
+      : `<circle cx="${x}" cy="${r.y}" r="${c.r.length?5.5:4.5}" fill="${col}" stroke="var(--paper)" stroke-width="2"/>`;
+    svg += `<g class="node">${nd}</g>`;
+  }
+  svg += '</svg>';
+  return `<div class="gin">${svg}${html}</div>`;
 }
-let svg = `<svg class="lanes" width="${GW}" height="${totalH}" viewBox="0 0 ${GW} ${totalH}" aria-hidden="true">`;
-segs.forEach((arr,k)=>{ if(arr.length) svg += `<path stroke="${laneVar(k)}" d="${arr.join('')}"/>`; });
-C.forEach((c,i)=>{
-  const r=rows[i], x=X(r.col), col=laneVar(r.col);
-  let n = c.r.includes(head) ? `<circle cx="${x}" cy="${r.y}" r="8.5" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>` : '';
-  n += c.p.length>1
-    ? `<circle cx="${x}" cy="${r.y}" r="4.5" fill="var(--paper)" stroke="${col}" stroke-width="2.2"/>`
-    : `<circle cx="${x}" cy="${r.y}" r="${c.r.length?5.5:4.5}" fill="${col}" stroke="var(--paper)" stroke-width="2"/>`;
-  svg += `<g class="node">${n}</g>`;
-});
-svg += '</svg>';
+
+// The full graph lives on its own screen
 const graph = $('graph');
-graph.innerHTML = `<div class="gin" style="--gw:${GW}px">${svg}${html}</div>`;
+graph.innerHTML = drawGraph(C.length, GW, true);
+graph.style.height = totalH + 'px';
+$('gx-in').style.setProperty('--maxw', (GW + 900) + 'px');
 const rowEls = [...graph.querySelectorAll('.crow')];
 const nodeEls = [...graph.querySelectorAll('.node')];
-$('gr-sub').textContent = merges.length ? `Newest first. ${plural(merges.length,'merge')}; the rest went straight into ${MAIN}.` : 'Newest first.';
 
-const SHOW = 12;
-let expanded = false;
-const expandBtn = $('expand');
-function setExpanded(v){
-  expanded = v;
-  graph.style.height = (v ? totalH : rows[Math.min(SHOW,C.length)-1].bottom + 8) + 'px';
-  graph.classList.toggle('collapsed', !v);
-  expandBtn.textContent = v ? 'Show fewer' : `Show all ${fmt(C.length)} commits`;
+// On the page: the latest commits, readable, plus the shape of the whole history
+const PREV = Math.min(10, C.length);
+$('gprev').innerHTML = drawGraph(PREV, lanesW(PREV), false);
+// A thumbnail of the whole history: every lane, row by row, newest at the top.
+// The outlined band is the part shown on the left.
+$('gmini').innerHTML = `<canvas></canvas><span>All ${fmt(C.length)}</span>`;
+const mini = $('gmini').querySelector('canvas');
+function drawMini(){
+  const w = mini.clientWidth, h = mini.clientHeight; if(!w || !h) return;
+  const dpr = devicePixelRatio || 1; mini.width = w*dpr; mini.height = h*dpr;
+  const ctx = mini.getContext('2d'); ctx.scale(dpr, dpr);
+  const cs = getComputedStyle(document.documentElement);
+  const cols = [0,1,2,3,4].map(k=>cs.getPropertyValue('--l'+k).trim() || '#888');
+  const accent = cs.getPropertyValue('--accent').trim();
+  cols[0] = cols[0].startsWith('var') ? accent : cols[0];
+  const nL = Math.max(1, (GW - GX*2 - 6)/LW + 1), pad = 8, lw = Math.min(6, (w - pad*2)/nL), rh = (h - pad*2)/C.length;
+  ctx.globalAlpha = .85;
+  rows.forEach((r,i)=>{
+    const y = pad + i*rh;
+    r.after.forEach((hsh,k)=>{ if(hsh==null || (k===0 && r.idle0)) return; ctx.fillStyle = cols[k%5]; ctx.fillRect(pad + k*lw, y, Math.max(1, lw*.6), Math.max(1, rh+.4)); });
+  });
+  ctx.globalAlpha = 1; ctx.strokeStyle = cs.getPropertyValue('--ink').trim(); ctx.lineWidth = 1;
+  ctx.strokeRect(3.5, pad - 2.5, w - 7, Math.max(4, PREV*rh + 4));
 }
-setExpanded(false);
-expandBtn.addEventListener('click', ()=>{
-  const was = expanded; setExpanded(!was);
-  if(was){ state.branch=null; render(); $('graph-sec').scrollIntoView({block:'start'}); }
-});
+new ResizeObserver(drawMini).observe(mini);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawMini);
+$('g-open').innerHTML = `Explore all ${fmt(C.length)} commits ${ARROW}`;
+$('gx-h').textContent = `${plural(C.length,'commit')} · ${plural(branches.length,'branch').replace('branchs','branches')}`;
+$('gr-sub').textContent = (merges.length ? `${plural(merges.length,'merge')}; the rest went straight into ${MAIN}. ` : '') + `The latest ${PREV} are below; open the graph to search and explore the rest.`;
+
+/* ---------- Full-screen panels ---------- */
+// The graph and the branch list each open on their own screen. The back button closes them.
+const panels = {gx:$('gx'), bx:$('bx')};
+let openPanel = null, panelOpener = null;
+function showPanel(id, push=true){
+  if(openPanel===id) return;
+  if(openPanel) hidePanel(false);
+  const el = panels[id]; openPanel = id; panelOpener = document.activeElement;
+  el.hidden = false; document.body.classList.add('locked'); hideTip();
+  requestAnimationFrame(()=>el.classList.add('open'));
+  if(push) history.pushState({panel:id}, '', '#'+(id==='gx'?'graph':'all-branches'));
+  el.querySelector('[data-close]').focus({preventScroll:true});
+}
+function hidePanel(restore=true){
+  if(!openPanel) return;
+  const el = panels[openPanel]; openPanel = null;
+  el.classList.remove('open'); el.hidden = true;
+  document.body.classList.remove('locked');
+  if(restore) panelOpener?.focus?.({preventScroll:true});
+}
+function closePanel(){ if(history.state?.panel) history.back(); else { hidePanel(); history.replaceState(null,'',location.pathname); } }
+addEventListener('popstate', e=>{ const id=e.state?.panel; if(id) showPanel(id,false); else hidePanel(); });
+Object.values(panels).forEach(el=>el.querySelector('[data-close]').addEventListener('click', closePanel));
+function openGraph(){ showPanel('gx'); }
 
 /* ---------- Branches ---------- */
-const openB = branches.filter(b=>b.name===head || b.name===MAIN || b.ahead>0)
-  .sort((a,b)=>(a.name===head?0:a.name===MAIN?2:1)-(b.name===head?0:b.name===MAIN?2:1));
-const mergedB = branches.filter(b=>!openB.includes(b)).sort((a,b)=>b.d.localeCompare(a.d));
+const BRN = n => plural(n,'branch').replace('branchs','branches');
+const byRecent = (a,b)=>b.d.localeCompare(a.d);
+const mainB = branches.filter(b=>b.name===MAIN);
+const openB = branches.filter(b=>b.name!==MAIN && (b.name===head || b.ahead>0))
+  .sort((a,b)=>((a.name===head?0:1)-(b.name===head?0:1)) || byRecent(a,b));
+const mergedB = branches.filter(b=>b.name!==MAIN && !openB.includes(b)).sort(byRecent);
 function brow(b){
   const date = relDay(b.d.slice(0,10));
   let s;
@@ -623,11 +766,30 @@ function brow(b){
   const dot = colOf.has(b.h) ? laneVar(colOf.get(b.h)) : 'var(--muted)';
   return `<button class="brow" type="button" data-b="${esc(b.name)}" data-h="${b.h}" aria-pressed="false" title="${b.h} · ${plural(b.total,'commit')}"><span class="dot" style="background:${dot}"></span><span class="bn">${esc(b.name)}</span><span class="bs">${s}</span></button>`;
 }
+// On the page: the latest work and main, then the most recent others
+const TOPN = 5;
+const topB = [...new Set([headB, branches.find(b=>b.name===MAIN), ...[...branches].sort(byRecent)].filter(Boolean))].slice(0, Math.min(TOPN, branches.length));
+$('b-top').innerHTML = topB.map(brow).join('');
+$('b-all').hidden = branches.length <= topB.length;
+$('b-all').innerHTML = `See all ${BRN(branches.length)} ${ARROW}`;
+$('b-all').addEventListener('click', ()=>showPanel('bx'));
+$('bx-h').textContent = `All ${BRN(branches.length)}`;
+$('b-main').innerHTML = mainB.map(brow).join('');
 $('b-open').innerHTML = openB.map(brow).join('');
 $('b-merged').innerHTML = mergedB.map(brow).join('');
-$('b-count').textContent = mergedB.length;
+function branchCounts(o, m){
+  $('g-open-h').innerHTML = `Not yet in ${esc(MAIN)} <span>${o}</span>`; $('g-open-h').hidden = !o;
+  $('g-merged-h').innerHTML = `Merged into ${esc(MAIN)} <span>${m}</span>`; $('g-merged-h').hidden = !m;
+  $('b-none').hidden = !!(o||m) || [...document.querySelectorAll('#b-main .brow')].some(r=>!r.hidden);
+}
+branchCounts(openB.length, mergedB.length);
+$('bq').addEventListener('input', e=>{
+  const q = e.target.value.trim().toLowerCase(); let o=0, m=0;
+  document.querySelectorAll('#bx .brow').forEach(r=>{ const ok = !q || r.dataset.b.toLowerCase().includes(q); r.hidden = !ok; if(ok && r.parentElement.id==='b-open') o++; else if(ok && r.parentElement.id==='b-merged') m++; });
+  branchCounts(o, m);
+});
 const openCount = branches.filter(b=>b.ahead>0).length;
-$('br-sub').textContent = `${plural(branches.length,'branch').replace('branchs','branches')} on GitHub` + (openCount ? `, ${openCount} not yet in ${MAIN}.` : '.') + (head!==MAIN ? ` Latest work is on ${head}.` : '');
+$('br-sub').textContent = `${BRN(branches.length)} on GitHub` + (openCount ? `, ${openCount} not yet in ${MAIN}.` : '.') + (head!==MAIN ? ` Latest work is on ${head}.` : '');
 
 /* ---------- Filters and results ---------- */
 const state = {branch:null, day:null, query:''};
@@ -646,7 +808,6 @@ function render(){
     const c=C[i];
     return (!branchSet || branchSet.has(c.h)) && (!state.day || c.d.slice(0,10)===state.day) && (!q || c.s.toLowerCase().includes(q) || c.h.startsWith(q));
   });
-  // chips
   const chips = [];
   if(state.day) chips.push(`<button class="chip" type="button" data-clear="day">${DOW[dowOf(state.day)]} ${niceDate(state.day)} ${X_ICON}</button>`);
   if(state.branch) chips.push(`<button class="chip" type="button" data-clear="branch"><span class="mono">${esc(state.branch)}</span> ${X_ICON}</button>`);
@@ -657,7 +818,7 @@ function render(){
   document.querySelectorAll('.brow').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.b===state.branch)));
 
   const flat = !!(state.day || q);
-  $('results').hidden = !flat; graph.hidden = flat; expandBtn.hidden = flat;
+  $('results').hidden = !flat; graph.hidden = flat;
   if(flat){
     listCtx = matches;
     const title = state.day ? `${DOW_L[dowOf(state.day)]}, ${niceDate(state.day,1)}` : `Results for “${esc(state.query.trim())}”`;
@@ -672,23 +833,51 @@ function render(){
     graph.classList.toggle('filtering', !!branchSet);
   }
 }
-function goToCommits(){ $('graph-sec').scrollIntoView({behavior: reduced?'auto':'smooth', block:'start'}); }
+const gxBody = $('gx-body');
+function goToCommits(){ openGraph(); gxBody.scrollTo({top:0, left:0}); }
 $('chips').addEventListener('click', e=>{ const b=e.target.closest('[data-clear]'); if(!b) return; state[b.dataset.clear]=null; render(); });
 $('q').addEventListener('input', e=>{ state.query=e.target.value; render(); });
-$('q').addEventListener('keydown', e=>{ if(e.key==='Escape' && state.query){ e.preventDefault(); clearQuery(); } });
+$('q').addEventListener('keydown', e=>{ if(e.key==='Escape' && state.query){ e.preventDefault(); e.stopPropagation(); clearQuery(); } });
 function clearQuery(){ state.query=''; $('q').value=''; render(); $('q').focus(); }
 $('qx').addEventListener('click', clearQuery);
+// Picking a branch (on the page or in the full list) opens the graph at that branch's tip
 document.querySelectorAll('.blist').forEach(l=>l.addEventListener('click', e=>{
   const b=e.target.closest('.brow'); if(!b) return;
-  if(state.branch===b.dataset.b){ state.branch=null; render(); return; }
+  if(state.branch===b.dataset.b && openPanel==='gx'){ state.branch=null; render(); return; }
   state.branch=b.dataset.b; state.day=null;
-  if(!expanded) setExpanded(true);
   render();
-  if(!$('results').hidden){ goToCommits(); return; }
+  if(openPanel==='bx') history.replaceState({panel:'gx'}, '', '#graph'), hidePanel(false), showPanel('gx', false);
+  else openGraph();
+  if(!$('results').hidden){ gxBody.scrollTo({top:0}); return; }
   const idx = idxOf.get(b.dataset.h);
-  const top = graph.getBoundingClientRect().top + scrollY + rows[idx].y - innerHeight/3;
-  scrollTo({top, behavior: reduced?'auto':'smooth'});
+  if(idx!=null) gxBody.scrollTo({top: Math.max(0, rows[idx].y - gxBody.clientHeight/3), left:0});
 }));
+// The window on the page opens the full graph
+$('gbox').addEventListener('click', ()=>{ state.branch=null; state.day=null; render(); openGraph(); gxBody.scrollTo({top:0,left:0}); });
+
+/* ---------- On this page ---------- */
+const guide = $('guide'), guideLinks = [...guide.querySelectorAll('a')];
+const secs = guideLinks.map(a=>document.getElementById(a.hash.slice(1)));
+const headBar = document.getElementById('head-bar');
+function measure(){
+  const sticky = headBar && getComputedStyle(headBar).position==='sticky';
+  document.documentElement.style.setProperty('--headh', (sticky ? headBar.offsetHeight : 0) + 'px');
+}
+measure(); addEventListener('resize', measure);
+function markGuide(){
+  const line = innerHeight*0.35; let cur = 0;
+  secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top <= line) cur = i; });
+  if(scrollY + innerHeight >= document.documentElement.scrollHeight - 4) cur = secs.length-1;
+  guideLinks.forEach((a,i)=>a.setAttribute('aria-current', String(i===cur)));
+  const on = guideLinks[cur]; const strip = on.parentElement;
+  if(strip.scrollWidth > strip.clientWidth) strip.scrollTo({left: on.offsetLeft - 16, behavior:'smooth'});
+}
+addEventListener('scroll', markGuide, {passive:true}); markGuide();
+// A shared link to the graph or the branch list opens it, and Back returns to the page
+const startAt = {'#graph':'gx','#all-branches':'bx'}[location.hash];
+if(startAt){ history.replaceState(null,'',location.pathname); showPanel(startAt); }
+guide.addEventListener('click', e=>{ const a=e.target.closest('a'); if(!a) return; e.preventDefault();
+  document.getElementById(a.hash.slice(1))?.scrollIntoView({behavior: reduced?'auto':'smooth', block:'start'}); });
 
 /* ---------- Commit detail sheet ---------- */
 const sheet = $('sheet'), scrim = $('scrim');
@@ -724,7 +913,7 @@ function openSheet(i, from){
   $('sh-close').focus({preventScroll:true});
 }
 function closeSheet(){
-  sheet.classList.remove('open'); scrim.classList.remove('open'); document.body.classList.remove('locked');
+  sheet.classList.remove('open'); scrim.classList.remove('open'); if(!openPanel) document.body.classList.remove('locked');
   setTimeout(()=>{ sheet.hidden = true; scrim.hidden = true; }, reduced?0:240);
   opener?.focus?.({preventScroll:true});
 }
@@ -743,7 +932,7 @@ $('sh-copy').addEventListener('click', ()=>{
     .catch(()=>{ const r=document.createRange(); r.selectNodeContents($('sh-hash')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); });
 });
 document.addEventListener('keydown', e=>{
-  if(sheet.hidden) return;
+  if(sheet.hidden){ if(e.key==='Escape' && openPanel){ e.preventDefault(); closePanel(); } return; }
   if(e.key==='Escape'){ e.preventDefault(); closeSheet(); }
   else if(e.key==='ArrowLeft'||e.key==='k'){ step(-1); }
   else if(e.key==='ArrowRight'||e.key==='j'){ step(1); }
